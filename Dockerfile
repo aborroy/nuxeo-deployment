@@ -249,7 +249,7 @@ VOLUME /tmp
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=10 \
-  CMD wget -q -O /dev/null http://localhost:8080/nuxeo/ || exit 1
+  CMD wget -q -O /dev/null http://localhost:8080/nuxeo/runningstatus || exit 1
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["nuxeoctl", "console"]
